@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Favoritos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+:root {
+  --bg: #0b0f18;
+  --panel: #0f172a;
+  --accent: #f59e0b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+header { background: linear-gradient(120deg, #f59e0b, #f97316); padding: 14px 0; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+.bar { max-width: 1200px; margin: 0 auto; display:flex; align-items:center; justify-content:space-between; padding: 0 18px; }
+.brand { font-size: 22px; font-weight: 700; }
+.nav { display:flex; gap:10px; }
+.nav a { text-decoration:none; font-weight:700; font-size:14px; padding:8px 12px; border-radius:10px; color:#0b0f18; background: rgba(255,255,255,0.9); }
+.nav a.alt { background: #fbbf24; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; padding:22px; }
+.card { background: var(--panel); padding:14px; border-radius:14px; text-align:center; border:1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+.card:hover { transform: translateY(-4px); transition:.2s; border-color: rgba(245,158,11,0.4); }
+img { width:100%; height:260px; object-fit:cover; border-radius:12px; background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(15,23,42,0.5)); }
+.title { color:#fff; text-decoration:none; font-size:18px; font-weight:600; display:block; margin-top:10px; }
+.muted { color: var(--muted); font-size: 13px; margin-top: 4px; display:block; }
+.empty { text-align:center; padding:24px; color: var(--muted); }
+.fav-btn { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: none; background: #1f2937; color: #e5e7eb; font-weight: 700; cursor: pointer; border:1px solid rgba(255,255,255,0.12); }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="brand">Mis animes favoritos</span>
+    <nav class="nav">
+      <a href="/index.html">Inicio</a>
+      <a class="alt" href="/animes.html">Ver animes</a>
+      <a href="/emision.html">En emisión</a>
+    </nav>
+  </div>
+</header>
+<div class="grid" id="favGrid"></div>
+<div id="empty" class="empty" style="display:none;">No hay favoritos por ahora.</div>
+
+<script>
+const grid = document.getElementById('favGrid');
+const empty = document.getElementById('empty');
+const coverFallback = 'https://via.placeholder.com/460x280/0f172a/ffffff?text=Anime';
+
+function loadFavs() {
+  fetch('/api/favoritos')
+    .then(res => res.json())
+    .then(res => render(res.data || res || []))
+    .catch(() => render([]));
+}
+
+function render(list) {
+  if (!Array.isArray(list)) list = [];
+  grid.innerHTML = "";
+  if (!list.length) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  list.forEach(a => {
+    const cover = a && a.miniatura ? `/images/${a.miniatura}` : coverFallback;
+    grid.innerHTML += `
+      <div class="card">
+        <img src="${cover}" alt="imagen de ${a?.nombre || 'anime'}" />
+        <a class="title" href="/anime.html?id=${a?.id || ''}">${a?.nombre || 'Sin titulo'}</a>
+        <span class="muted">${a?.categoria || 'Sin categoria'}</span>
+        <button class="fav-btn" onclick="removeFav(${a?.id})">Quitar</button>
+      </div>`;
+  });
+}
+
+function removeFav(id) {
+  fetch('/api/favoritos/' + encodeURIComponent(id), { method: 'DELETE' })
+    .then(() => loadFavs());
+}
+
+loadFavs();
+</script>
+</body>
+</html>

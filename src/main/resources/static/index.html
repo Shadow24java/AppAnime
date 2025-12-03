@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuscaAnime - Inicio</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+      :root {
+        --bg: #05070f;
+        --panel: #0f172a;
+        --accent: #f59e0b;
+        --accent-2: #f97316;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(
+            circle at 30% 10%,
+            rgba(96, 165, 250, 0.18),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(249, 115, 22, 0.14),
+            transparent 25%
+          ),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        background: linear-gradient(110deg, var(--accent), var(--accent-2));
+        padding: 24px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+      .hero {
+        max-width: 1024px;
+        margin: 50px auto 0;
+        padding: 32px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 20px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle at 20% 20%,
+            rgba(245, 158, 11, 0.08),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 80% 0,
+            rgba(96, 165, 250, 0.12),
+            transparent 30%
+          );
+        z-index: 0;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 34px;
+        letter-spacing: 0.4px;
+      }
+      .hero p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      a.btn {
+        display: inline-block;
+        padding: 13px 22px;
+        background: var(--accent);
+        color: #0b0f18;
+        text-decoration: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 12px 24px rgba(245, 158, 11, 0.35);
+        transition: 0.25s;
+      }
+      a.btn.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: none;
+      }
+      a.btn:hover {
+        transform: translateY(-2px);
+      }
+      .cards {
+        max-width: 1100px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        padding: 0 16px 50px;
+        justify-items: center;
+      }
+      .card {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .nav {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .nav a:hover {
+        border-color: rgba(245, 158, 11, 0.5);
+        color: #fff;
+      }
+      .hero img {
+        width: 100%;
+        max-width: 620px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        margin: 14px auto 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>BuscaAnime</header>
+
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Encuentra tus animes favoritos</h1>
+        <p>Catálogo visual, fichas rápidas y acceso directo a tus favoritos.</p>
+      <div class="cta">
+        <a class="btn" href="/animes.html">Ver todos los animes</a>
+        <a class="btn secondary" href="/favoritos.html">Ir a favoritos</a>
+        <a class="btn secondary" href="/emision.html">En emisión</a>
+      </div>
+      <div class="nav">
+        <a href="/animes.html">Listado</a>
+        <a href="/favoritos.html">Favoritos</a>
+        <a href="/emision.html">En emisión</a>
+      </div>
+      </div>
+      <img src="/images/collage.png" alt="collage anime" />
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Catálogo completo</h3>
+        <p>Busca tus animes por categoria.</p>
+      </div>
+      <div class="card">
+        <h3>Detalle rápido</h3>
+        <p>Abre la ficha de cada anime con enlaces a ver y trailers.</p>
+      </div>
+      <div class="card">
+        <h3>Favoritos</h3>
+        <p>Accede a tu selección en un clic desde cualquier página.</p>
+      </div>
+    </div>
+  </body>
+</html>
