@@ -1,116 +1,286 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Detalle de Anime</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-:root {
-  --bg: #0b0f18;
-  --panel: #0f172a;
-  --accent: #60a5fa;
-  --accent-2: #f472b6;
-  --text: #e5e7eb;
-  --muted: #9ca3af;
-}
-* { box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); margin: 0; min-height: 100vh; padding: 24px; }
-.bar { max-width: 1100px; margin: 0 auto 18px; display:flex; align-items:center; justify-content:space-between; }
-.bar a { text-decoration:none; font-weight:700; font-size:14px; padding:8px 12px; border-radius:10px; color:#0b0f18; background: rgba(255,255,255,0.9); }
-.bar a.alt { background: #fbbf24; }
-.wrap { display:flex; align-items:center; justify-content:center; }
-.card { width: min(960px, 100%); background: linear-gradient(140deg, rgba(96,165,250,0.15), rgba(244,114,182,0.18)), var(--panel); padding: 28px; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-.top { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; align-items: center; }
-.cover { width: 100%; border-radius: 16px; height: 360px; object-fit: cover; background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(15,23,42,0.6)); }
-.title { font-size: 28px; margin: 0 0 10px; letter-spacing: .5px; }
-.pill { display: inline-block; padding: 8px 14px; border-radius: 999px; background: rgba(96,165,250,0.16); color: #bfdbfe; font-weight: 600; font-size: 13px; }
-.meta { margin: 6px 0; color: var(--muted); }
-.links a { display: inline-block; margin-right: 10px; margin-top: 12px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #0b0f18; text-decoration: none; font-weight: 600; box-shadow: 0 10px 20px rgba(96,165,250,0.25); transition: .2s; }
-.links a.secondary { background: var(--accent-2); color: #0b0f18; box-shadow: 0 10px 20px rgba(244,114,182,0.25); }
-.links a:hover { transform: translateY(-2px); }
-.fav-btn { margin-top: 14px; display: inline-block; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: #fbbf24; color: #0b0f18; box-shadow: 0 10px 20px rgba(251,191,36,0.25); }
-.fav-btn.alt { background: #1f2937; color: #e5e7eb; border: 1px solid rgba(255,255,255,0.12); box-shadow: none; }
-.error { text-align: center; color: #fca5a5; padding: 20px; }
-.skeleton { width: 100%; height: 360px; border-radius: 16px; background: linear-gradient(90deg, #1f2937 25%, #2c3547 50%, #1f2937 75%); background-size: 400% 100%; animation: shimmer 1.3s ease-in-out infinite; }
-@keyframes shimmer { 0% { background-position: 0 0; } 100% { background-position: -135% 0; } }
-@media (max-width: 768px) {
-  body { padding: 12px; }
-  .top { grid-template-columns: 1fr; }
-}
-</style>
-</head>
-<body>
-  <div class="bar">
-    <nav style="display:flex; gap:10px;">
-      <a href="/index.html">Inicio</a>
-      <a class="alt" href="/animes.html">Listado</a>
-      <a href="/favoritos.html">Favoritos</a>
-    </nav>
-  </div>
-  <div class="wrap">
-    <div class="card" id="content">
-      <div class="skeleton"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de Anime</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+      :root {
+        --bg: #0b0f18;
+        --panel: #0f172a;
+        --accent: #60a5fa;
+        --accent-2: #f472b6;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+      }
+      .bar {
+        max-width: 1100px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .bar a {
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #0b0f18;
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .bar a.alt {
+        background: #fbbf24;
+      }
+      .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        width: min(960px, 100%);
+        background: linear-gradient(
+            140deg,
+            rgba(96, 165, 250, 0.15),
+            rgba(244, 114, 182, 0.18)
+          ),
+          var(--panel);
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      .top {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .cover {
+        width: 100%;
+        border-radius: 16px;
+        height: 360px;
+        object-fit: cover;
+        background: linear-gradient(
+          135deg,
+          rgba(96, 165, 250, 0.25),
+          rgba(15, 23, 42, 0.6)
+        );
+      }
+      .title {
+        font-size: 28px;
+        margin: 0 0 10px;
+        letter-spacing: 0.5px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(96, 165, 250, 0.16);
+        color: #bfdbfe;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .meta {
+        margin: 6px 0;
+        color: var(--muted);
+      }
+      .links a {
+        display: inline-block;
+        margin-right: 10px;
+        margin-top: 12px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #0b0f18;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 10px 20px rgba(96, 165, 250, 0.25);
+        transition: 0.2s;
+      }
+      .links a.secondary {
+        background: var(--accent-2);
+        color: #0b0f18;
+        box-shadow: 0 10px 20px rgba(244, 114, 182, 0.25);
+      }
+      .links a:hover {
+        transform: translateY(-2px);
+      }
+      .fav-btn {
+        margin-top: 14px;
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        background: #fbbf24;
+        color: #0b0f18;
+        box-shadow: 0 10px 20px rgba(251, 191, 36, 0.25);
+      }
+      .fav-btn.alt {
+        background: #1f2937;
+        color: #e5e7eb;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: none;
+      }
+      .error {
+        text-align: center;
+        color: #fca5a5;
+        padding: 20px;
+      }
+      .skeleton {
+        width: 100%;
+        height: 360px;
+        border-radius: 16px;
+        background: linear-gradient(
+          90deg,
+          #1f2937 25%,
+          #2c3547 50%,
+          #1f2937 75%
+        );
+        background-size: 400% 100%;
+        animation: shimmer 1.3s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: -135% 0;
+        }
+      }
+      @media (max-width: 768px) {
+        body {
+          padding: 12px;
+        }
+        .top {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <nav style="display: flex; gap: 10px">
+        <a href="/index.html">Inicio</a>
+        <a class="alt" href="/animes.html">Listado</a>
+        <a href="/favoritos.html">Favoritos</a>
+      </nav>
     </div>
-  </div>
+    <div class="wrap">
+      <div class="card" id="content">
+        <div class="skeleton"></div>
+      </div>
+    </div>
 
-<script>
-const params = new URLSearchParams(window.location.search);
-const id = params.get('id');
-const content = document.getElementById('content');
-const coverFallback = 'https://via.placeholder.com/640x360/0f172a/ffffff?text=Anime';
-let isFav = false;
-let currentAnime = null;
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const content = document.getElementById("content");
+      const coverFallback =
+        "https://via.placeholder.com/640x360/0f172a/ffffff?text=Anime";
+      let isFav = false;
+      let currentAnime = null;
 
-if (!id) {
-  content.innerHTML = '<div class="error">No se proporciono un ID de anime.</div>';
-} else {
-  Promise.all([
-    fetch('/api/animes/' + encodeURIComponent(id)).then(r => r.json()),
-    fetch('/api/favoritos/check/' + encodeURIComponent(id)).then(r => r.json()).catch(() => ({data:false}))
-  ]).then(([anime, fav]) => {
-    isFav = !!(fav && (fav.data === true || fav === true));
-    render(anime.data || anime);
-  }).catch(() => content.innerHTML = '<div class="error">No se pudo cargar el anime.</div>');
-}
+      if (!id) {
+        content.innerHTML =
+          '<div class="error">No se proporciono un ID de anime.</div>';
+      } else {
+        Promise.all([
+          fetch("/api/animes/" + encodeURIComponent(id)).then((r) => r.json()),
+          fetch("/api/favoritos/check/" + encodeURIComponent(id))
+            .then((r) => r.json())
+            .catch(() => ({ data: false })),
+        ])
+          .then(([anime, fav]) => {
+            isFav = !!(fav && (fav.data === true || fav === true));
+            render(anime.data || anime);
+          })
+          .catch(
+            () =>
+              (content.innerHTML =
+                '<div class="error">No se pudo cargar el anime.</div>')
+          );
+      }
 
-function addFav() {
-  fetch('/api/favoritos/' + encodeURIComponent(id), { method: 'POST' })
-    .then(() => { isFav = true; render({ ...currentAnime }); });
-}
+      function addFav() {
+        fetch("/api/favoritos/" + encodeURIComponent(id), {
+          method: "POST",
+        }).then(() => {
+          isFav = true;
+          render({ ...currentAnime });
+        });
+      }
 
-function removeFav() {
-  fetch('/api/favoritos/' + encodeURIComponent(id), { method: 'DELETE' })
-    .then(() => { isFav = false; render({ ...currentAnime }); });
-}
+      function removeFav() {
+        fetch("/api/favoritos/" + encodeURIComponent(id), {
+          method: "DELETE",
+        }).then(() => {
+          isFav = false;
+          render({ ...currentAnime });
+        });
+      }
 
-function render(a) {
-  currentAnime = a;
-  if (!a || !a.id) {
-    content.innerHTML = '<div class="error">Anime no encontrado.</div>';
-    return;
-  }
-  const cover = a.miniatura ? '/images/' + a.miniatura : coverFallback;
-  content.innerHTML = `
+      function render(a) {
+        currentAnime = a;
+        if (!a || !a.id) {
+          content.innerHTML = '<div class="error">Anime no encontrado.</div>';
+          return;
+        }
+
+        const cover =
+          a.coverUrl ||
+          (a.miniatura ? "/images/" + a.miniatura : coverFallback);
+
+        content.innerHTML = `
     <div class="top">
-      <img class="cover" src="${cover}" alt="imagen de ${a.nombre || 'anime'}">
+      <img class="cover" src="${cover}" alt="imagen de ${a.nombre || "anime"}">
       <div>
-        <h1 class="title">${a.nombre || 'Sin titulo'}</h1>
-        <span class="pill">${a.categoria || 'Sin categoria'}</span>
-        <p class="meta">Autor: ${a.autor || 'No indicado'}</p>
-        <p class="meta">Valoracion: ${a.valoracion ?? 'No indicada'}</p>
-        <p class="meta">Fecha: ${a.fechaCreacion || 'Sin fecha'}</p>
+        <h1 class="title">${a.nombre || "Sin titulo"}</h1>
+        <span class="pill">${a.categoria || "Sin categoria"}</span>
+        <p class="meta">Autor: ${a.autor || "No indicado"}</p>
+        <p class="meta">Valoración: ${a.valoracion ?? "No indicada"}</p>
+        <p class="meta">Fecha: ${a.fechaCreacion || "Sin fecha"}</p>
+
+        <p class="meta" style="margin-top:10px; color:#e5e7eb;">Descripción:</p>
+        <p class="meta" style="color:#cbd5e1;">${
+          a.descripcion || "Sin descripción"
+        }</p>
+
         <div class="links">
-          ${a.enlaceTrailer ? `<a class="secondary" href="${a.enlaceTrailer}" target="_blank" rel="noopener">Ver trailer</a>` : ''}
-          ${a.enlaceVer ? `<a href="${a.enlaceVer}" target="_blank" rel="noopener">Ver anime</a>` : ''}
+          ${
+            a.enlaceTrailer
+              ? `<a class="secondary" href="${a.enlaceTrailer}" target="_blank" rel="noopener">Ver trailer</a>`
+              : ""
+          }
+          ${
+            a.enlaceVer
+              ? `<a href="${a.enlaceVer}" target="_blank" rel="noopener">Ver anime</a>`
+              : ""
+          }
         </div>
-        <button class="fav-btn ${isFav ? 'alt' : ''}" onclick="${isFav ? 'removeFav()' : 'addFav()'}">
-          ${isFav ? 'Quitar de favoritos' : 'Añadir a favoritos'}
+
+        <button class="fav-btn ${isFav ? "alt" : ""}" onclick="${
+          isFav ? "removeFav()" : "addFav()"
+        }">
+          ${isFav ? "Quitar de favoritos" : "Añadir a favoritos"}
         </button>
       </div>
     </div>
   `;
-}
-</script>
-</body>
+      }
+    </script>
+  </body>
 </html>
